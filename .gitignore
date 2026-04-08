@@ -7,3 +7,8 @@ dist/
 .DS_Store
 Thumbs.db
 .vite/
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+backend/start.bat
