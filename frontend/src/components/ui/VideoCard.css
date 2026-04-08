@@ -1,0 +1,116 @@
+.video-card {
+  background: var(--aura-pure-white);
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.video-card:hover { transform: translateY(-6px); }
+.video-card:focus-visible { outline: 2px solid var(--aura-navy-deep); outline-offset: 4px; }
+
+/* ── Thumbnail ── */
+.video-card-thumb {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  overflow: hidden;
+  background: var(--aura-charcoal);
+  margin-bottom: 16px;
+}
+
+.video-card-img,
+.video-card-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-smooth);
+}
+
+.video-card:hover .video-card-img,
+.video-card:hover .video-card-placeholder {
+  transform: scale(1.05);
+}
+
+/* ── Play Button ── */
+.video-card-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.video-card-play::before {
+  content: '';
+  width: 56px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  position: absolute;
+  transition: transform 0.3s var(--ease-spring), background 0.2s;
+}
+
+.video-card:hover .video-card-play::before {
+  transform: scale(1.12);
+  background: var(--aura-pure-white);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.video-card-play svg {
+  position: relative;
+  z-index: 1;
+  color: var(--aura-deep-black);
+  margin-left: 2px;
+}
+
+/* ── Duration ── */
+.video-card-duration {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.82);
+  color: var(--aura-pure-white);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 2;
+}
+
+/* ── Body ── */
+.video-card-body { padding: 0 4px; }
+
+.video-card-label {
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aura-text-tertiary);
+  margin-bottom: 8px;
+}
+
+.video-card-title {
+  font-family: var(--font-body);
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-semibold);
+  color: var(--aura-deep-black);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.video-card-desc {
+  font-size: var(--font-size-body-sm);
+  color: var(--aura-text-secondary);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

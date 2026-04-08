@@ -1,0 +1,120 @@
+.roller-card {
+  flex: 0 0 80%;
+  max-width: 1000px;
+  scroll-snap-align: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.5s var(--ease-smooth);
+  outline: none;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) { .roller-card { flex: 0 0 88%; } }
+@media (max-width: 480px) { .roller-card { flex: 0 0 92%; } }
+
+.roller-card:hover {
+  transform: scale(1.02);
+}
+
+.roller-card:focus-visible {
+  outline: 2px solid var(--aura-pure-white);
+  outline-offset: 4px;
+}
+
+/* ── Image Wrapper ── */
+.roller-card-image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 62%;
+  overflow: hidden;
+  background: var(--aura-charcoal);
+}
+
+.roller-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-smooth);
+}
+
+.roller-card-placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--aura-charcoal) 0%, #2a2a2a 100%);
+  transition: transform 0.7s var(--ease-smooth);
+}
+
+.roller-card:hover .roller-card-image,
+.roller-card:hover .roller-card-placeholder {
+  transform: scale(1.06);
+}
+
+/* ── Overlay ── */
+.roller-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 48px 48px 40px;
+  color: var(--aura-pure-white);
+  transition: padding 0.4s var(--ease-smooth);
+}
+
+@media (max-width: 640px) {
+  .roller-card-overlay { padding: 28px 24px 24px; }
+}
+
+/* ── Label ── */
+.roller-card-label {
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 12px;
+}
+
+/* ── Title ── */
+.roller-card-title {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+/* ── Description ── */
+.roller-card-description {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  opacity: 0.88;
+  max-width: 480px;
+  margin-bottom: 22px;
+}
+
+/* ── CTA ── */
+.roller-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-body-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: gap 0.3s var(--ease-smooth), opacity 0.2s;
+}
+
+.roller-card:hover .roller-card-cta {
+  gap: 14px;
+}
+
+.roller-cta-icon {
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.roller-card:hover .roller-cta-icon {
+  transform: translateX(4px);
+}

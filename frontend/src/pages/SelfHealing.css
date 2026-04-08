@@ -1,0 +1,44 @@
+.healing-tools-section { background: var(--aura-off-white); }
+.healing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 900px) { .healing-grid { grid-template-columns: 1fr; } }
+
+.healing-tool-card { background: var(--aura-pure-white); padding: 40px; border: 1px solid var(--aura-border-subtle); border-radius: 2px; }
+.healing-tool-header { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 32px; color: var(--aura-sage-deep); }
+.healing-tool-title { font-family: var(--font-heading); font-size: var(--font-size-h4); font-weight: var(--font-weight-normal); color: var(--aura-deep-black); margin-bottom: 4px; }
+.healing-tool-sub { font-size: var(--font-size-body-sm); color: var(--aura-text-secondary); }
+
+/* Breathing Widget */
+.breathing-widget { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.breath-circle {
+  width: 180px; height: 180px; border-radius: 50%;
+  background: var(--breath-color, var(--aura-sage-deep));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--aura-pure-white); position: relative;
+  transition: background 1s ease, transform 1s ease;
+}
+.breath-circle.animating { transform: scale(var(--breath-scale, 1)); }
+.breath-phase { font-size: 12px; font-weight: var(--font-weight-semibold); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+.breath-count { font-family: var(--font-heading); font-size: 40px; font-weight: var(--font-weight-light); line-height: 1.1; }
+.breath-progress { position: absolute; inset: 0; }
+.breath-svg { width: 100%; height: 100%; position: absolute; inset: 0; }
+.breath-cycles { font-size: var(--font-size-body-sm); color: var(--aura-sage-deep); font-weight: var(--font-weight-medium); }
+.breath-btn { padding: 14px 32px; background: var(--aura-sage-deep); color: var(--aura-pure-white); font-family: var(--font-body); font-size: 13px; font-weight: var(--font-weight-semibold); letter-spacing: 0.08em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s var(--ease-smooth); border-radius: 1px; }
+.breath-btn:hover { background: var(--aura-sage-mid); transform: translateY(-2px); }
+.breath-btn.stop { background: var(--aura-crimson-deep); }
+.breath-btn.stop:hover { background: var(--aura-crimson-mid); }
+
+/* Journaling */
+.journal-prompt { display: flex; align-items: flex-start; gap: 10px; padding: 16px; background: rgba(74,107,92,0.06); border-left: 3px solid var(--aura-sage-deep); margin-bottom: 20px; }
+.journal-prompt svg { color: var(--aura-sage-deep); flex-shrink: 0; margin-top: 2px; }
+.journal-prompt p { font-family: var(--font-heading); font-style: italic; font-size: var(--font-size-body-md); color: var(--aura-text-primary); flex: 1; line-height: 1.5; }
+.prompt-refresh { font-size: 11px; font-weight: var(--font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--aura-sage-deep); cursor: pointer; white-space: nowrap; background: none; border: none; transition: opacity 0.2s; }
+.prompt-refresh:hover { opacity: 0.65; }
+.journal-textarea { width: 100%; padding: 16px; border: 1.5px solid var(--aura-border-medium); background: var(--aura-pure-white); font-family: var(--font-body); font-size: var(--font-size-body-md); color: var(--aura-text-primary); resize: vertical; outline: none; transition: border-color 0.2s; border-radius: 1px; line-height: 1.65; }
+.journal-textarea:focus { border-color: var(--aura-sage-deep); }
+.journal-textarea::placeholder { color: var(--aura-text-tertiary); }
+.journal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.word-count { font-size: 11px; color: var(--aura-text-tertiary); }
+.journal-save { padding: 10px 24px; background: var(--aura-border-subtle); color: var(--aura-text-tertiary); font-family: var(--font-body); font-size: 12px; font-weight: var(--font-weight-semibold); letter-spacing: 0.08em; text-transform: uppercase; border: none; cursor: not-allowed; transition: all 0.25s var(--ease-smooth); border-radius: 1px; }
+.journal-save.enabled { background: var(--aura-sage-deep); color: var(--aura-pure-white); cursor: pointer; }
+.journal-save.enabled:hover { background: var(--aura-sage-mid); transform: translateY(-2px); }
+.journal-save.saved { background: var(--aura-sage-deep) !important; }

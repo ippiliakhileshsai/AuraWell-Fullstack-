@@ -1,0 +1,234 @@
+/* ── NAVBAR BASE ── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  z-index: 1000;
+  background: transparent;
+  transition: background 0.4s var(--ease-smooth),
+              box-shadow 0.4s var(--ease-smooth);
+}
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.navbar.light-mode .menu-button,
+.navbar.light-mode .navbar-logo,
+.navbar.light-mode .navbar-icon-btn svg {
+  color: var(--aura-deep-black) !important;
+  stroke: var(--aura-deep-black) !important;
+}
+
+.navbar-inner {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── ZONES ── */
+.navbar-left,
+.navbar-right {
+  width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-right {
+  justify-content: flex-end;
+}
+
+.navbar-user-menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── LOGO ── */
+.navbar-logo {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0.05em;
+  color: var(--aura-pure-white);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.navbar.scrolled .navbar-logo {
+  color: var(--aura-deep-black);
+}
+
+.navbar-logo:hover { opacity: 0.75; }
+
+/* ── MENU BUTTON ── */
+.menu-button {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aura-pure-white);
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.navbar.scrolled .menu-button {
+  color: var(--aura-deep-black);
+}
+
+.menu-button:hover { opacity: 0.65; }
+
+/* ── ICON BUTTONS ── */
+.navbar-icon-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s, opacity 0.2s;
+  color: var(--aura-pure-white);
+  text-decoration: none;
+}
+
+.navbar.scrolled .navbar-icon-btn {
+  color: var(--aura-deep-black);
+}
+
+.navbar-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 0.8;
+}
+
+.navbar.scrolled .navbar-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* ── DRAWER ── */
+.navbar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-smooth);
+  backdrop-filter: blur(4px);
+}
+
+.navbar-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.navbar-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(360px, 85vw);
+  height: 100vh;
+  background: var(--aura-deep-black);
+  z-index: 1200;
+  transform: translateX(-100%);
+  transition: transform 0.4s var(--ease-smooth);
+  display: flex;
+  flex-direction: column;
+  padding: 48px 40px;
+}
+
+.navbar-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-logo {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: var(--font-weight-light);
+  color: var(--aura-pure-white);
+  letter-spacing: 0.04em;
+  margin-bottom: 48px;
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.drawer-link {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: var(--font-weight-normal);
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: color 0.2s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.drawer-link:hover { color: var(--aura-pure-white); }
+
+.drawer-link.drawer-cta {
+  margin-top: 20px;
+  color: var(--aura-pure-white);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 14px 20px;
+  text-align: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.drawer-link.drawer-cta:hover {
+  background: var(--aura-pure-white);
+  color: var(--aura-deep-black);
+}
+
+.drawer-logout {
+  color: rgba(255, 255, 255, 0.45);
+  width: 100%;
+}
+
+.drawer-footer {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.06em;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 640px) {
+  .navbar { height: 60px; }
+  .navbar-left, .navbar-right { width: auto; }
+}

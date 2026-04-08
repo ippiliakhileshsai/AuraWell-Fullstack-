@@ -1,0 +1,245 @@
+.login-page {
+  min-height: 100vh;
+  background: var(--aura-pure-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px var(--container-pad) 64px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* ── Brand ── */
+.login-brand {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.login-logo {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0.05em;
+  color: var(--aura-deep-black);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 28px;
+  transition: opacity 0.2s;
+}
+
+.login-logo:hover { opacity: 0.7; }
+
+.login-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-light);
+  color: var(--aura-deep-black);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.login-subtitle {
+  font-size: var(--font-size-body-md);
+  color: var(--aura-text-secondary);
+  line-height: 1.5;
+}
+
+/* ── Google ── */
+.google-btn {
+  width: 100%;
+  padding: 15px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1.5px solid var(--aura-border-medium);
+  background: var(--aura-pure-white);
+  color: var(--aura-deep-black);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.25s var(--ease-smooth);
+  border-radius: 1px;
+}
+
+.google-btn:hover {
+  border-color: var(--aura-deep-black);
+  background: var(--aura-off-white);
+  transform: translateY(-2px);
+  box-shadow: var(--aura-shadow-soft);
+}
+
+.google-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ── Divider ── */
+.login-divider {
+  position: relative;
+  text-align: center;
+  margin: 28px 0;
+}
+
+.login-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--aura-border-subtle);
+}
+
+.login-divider-text {
+  position: relative;
+  display: inline-block;
+  background: var(--aura-pure-white);
+  padding: 0 16px;
+  font-size: var(--font-size-body-sm);
+  color: var(--aura-text-tertiary);
+  letter-spacing: 0.04em;
+}
+
+/* ── Error Banner ── */
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(139, 46, 62, 0.08);
+  border: 1px solid rgba(139, 46, 62, 0.25);
+  border-radius: 2px;
+  color: #8B2E3E;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.4;
+  margin-bottom: 4px;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Form ── */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--aura-text-tertiary);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.login-input {
+  width: 100%;
+  padding: 15px 16px 15px 44px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-md);
+  color: var(--aura-deep-black);
+  background: var(--aura-pure-white);
+  border: 1.5px solid var(--aura-border-medium);
+  transition: border-color 0.2s;
+  outline: none;
+  border-radius: 1px;
+}
+
+.login-input:focus { border-color: var(--aura-deep-black); }
+.login-input::placeholder { color: var(--aura-text-tertiary); }
+
+.input-toggle {
+  position: absolute;
+  right: 14px;
+  color: var(--aura-text-tertiary);
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.input-toggle:hover { color: var(--aura-deep-black); }
+
+/* ── Forgot ── */
+.forgot-row { display: flex; justify-content: flex-end; }
+
+.forgot-link {
+  font-size: var(--font-size-body-sm);
+  color: var(--aura-text-secondary);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s;
+  margin-top: -4px;
+}
+
+.forgot-link:hover { color: var(--aura-deep-black); }
+
+/* ── Submit Button ── */
+.login-submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--aura-deep-black);
+  color: var(--aura-pure-white);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  border-radius: 1px;
+  margin-top: 4px;
+}
+
+.login-submit-btn:hover:not(:disabled) {
+  background: var(--aura-charcoal);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.login-submit-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.login-submit-btn.loading { animation: pulse 1.5s ease infinite; }
+
+/* ── Toggle ── */
+.login-toggle {
+  text-align: center;
+  font-size: var(--font-size-body-sm);
+  color: var(--aura-text-secondary);
+  margin-bottom: 24px;
+}
+
+.login-toggle-btn {
+  color: var(--aura-deep-black);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.login-toggle-btn:hover { opacity: 0.65; }
+
+/* ── Incognito ── */
+.incognito-btn {
+  width: 100%;
+  text-align: center;
+  font-size: var(--font-size-body-sm);
+  color: var(--aura-text-tertiary);
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s;
+  padding: 8px;
+}
+
+.incognito-btn:hover { color: var(--aura-text-secondary); }
