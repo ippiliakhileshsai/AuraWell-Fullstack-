@@ -1,36 +1,35 @@
-# ── Stage 1: Build ────────────────────────────────────────
+# ── Stage 1: Build — use a standard JDK and add Maven ────────────────
 FROM eclipse-temurin:17-jdk-alpine AS build
 WORKDIR /app
 
-# Copy Maven wrapper and pom.xml first (layer caching)
-COPY .mvn/ .mvn/
+# Install Maven for the build phase
+RUN apk add --no-cache maven bash
+
+# Copy pom.xml first to cache dependencies separately
 COPY pom.xml ./
 
-# Download dependencies (cached if pom.xml unchanged)
-RUN chmod +x ./mvnw 2>/dev/null || true
-COPY mvnw ./
-RUN apk add --no-cache bash && \
-    ./mvnw dependency:go-offline -B 2>/dev/null || mvn dependency:go-offline -B
+# Pre-fetch all dependencies
+RUN mvn dependency:go-offline -B
 
-# Copy source and build
+# Now copy the source code and build the JAR
 COPY src ./src
-RUN ./mvnw package -DskipTests -B 2>/dev/null || mvn package -DskipTests -B
+RUN mvn package -DskipTests -B
 
-# ── Stage 2: Runtime ──────────────────────────────────────
+# ── Stage 2: Runtime — lightweight JRE only ────────────────────────
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
-# Security: run as non-root user
+# Security: Don't run as root
 RUN addgroup -S aurawell && adduser -S aurawell -G aurawell
 USER aurawell
 
-# Copy the built JAR
+# Copy the JAR from the build stage (Maven always names it in target folder)
 COPY --from=build /app/target/*.jar app.jar
 
-# Expose port (Railway sets PORT env var)
+# Port must be exposed for Railway
 EXPOSE 8080
 
-# Start the application
+# Environment variables for optimal JVM performance in containers
 ENTRYPOINT ["java", \
   "-XX:+UseContainerSupport", \
   "-XX:MaxRAMPercentage=75.0", \
